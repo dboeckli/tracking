@@ -1,5 +1,13 @@
 # Introduction to Kafka with Spring Boot - Tracking Service
 
+[![Maven Build](https://github.com/dboeckli/tracking/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/tracking/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_tracking&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_tracking)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_tracking&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_tracking)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_tracking&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_tracking)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_tracking&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_tracking)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_tracking&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_tracking)
+
 This repository contains the code to support the [Introduction to Kafka with Spring Boot](https://www.udemy.com/course/introduction-to-kafka-with-spring-boot/?referralCode=15118530CA63AD1AF16D) online course, for the Tracking Service portion of the course.
 
 The associated repository for the Dispatch Service can be found here:  [Dispatch Service Repository](https://github.com/dboeckli/dispatch)
@@ -201,7 +209,7 @@ Entwicklung in einer isolierten Docker-Sandbox via [opencode-sandbox-kit](https:
 Voraussetzungen: `sbx` CLI, Secrets (`sbx secret set github` + `sbx secret set github-maven`), IntelliJ-MCP-Registrierung
 (`sbx mcp add idea --url http://localhost:64615/stream --skip-ssrf-check`).
 
-Sandbox starten (PowerShell) — **mehrzeilig**, mit `--static-mcp idea`, gepinnter Template-Version und
+Sandbox starten (PowerShell) — **mehrzeilig**, mit `--static-mcp idea,k8s,docker` und
 **read-only Host-Maven-Cache** (kein Neu-Download gecachter Dependencies):
 
 ```powershell
@@ -212,3 +220,7 @@ sbx run docker.io/domboeckli/sbx-opencode:latest `
     "C:\development\maven-repo:ro"
 ```
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
