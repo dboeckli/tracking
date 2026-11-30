@@ -209,6 +209,12 @@ Entwicklung in einer isolierten Docker-Sandbox via [opencode-sandbox-kit](https:
 Voraussetzungen: `sbx` CLI, Secrets (`sbx secret set github` + `sbx secret set github-maven`), IntelliJ-MCP-Registrierung
 (`sbx mcp add idea --url http://localhost:64615/stream --skip-ssrf-check`).
 
+Kit-Quellen erlauben (GitHub / Codeberg, ohne Clone):
+
+```powershell
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
+```
+
 Sandbox starten (PowerShell) — **mehrzeilig**, mit `--static-mcp idea,k8s,docker` und
 **read-only Host-Maven-Cache** (kein Neu-Download gecachter Dependencies):
 
