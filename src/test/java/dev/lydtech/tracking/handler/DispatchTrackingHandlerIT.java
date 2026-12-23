@@ -3,6 +3,7 @@ package dev.lydtech.tracking.handler;
 import dev.lydtech.message.DispatchCompleted;
 import dev.lydtech.message.DispatchPreparing;
 import dev.lydtech.message.TrackingStatusUpdated;
+import dev.lydtech.tracking.test.config.ComposeTestSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -19,6 +20,12 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.serializer.JacksonJsonDeserializer;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.testcontainers.containers.ComposeContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.time.Duration;
 import java.util.Collections;
@@ -33,9 +40,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @ActiveProfiles("docker")
-@DirtiesContext
+@Testcontainers
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Slf4j
 public class DispatchTrackingHandlerIT {
+
+    @Container
+    static final ComposeContainer COMPOSE_CONTAINER = ComposeTestSupport
+        .composeContainer(DispatchTrackingHandlerIT.class)
+        .withServices(ComposeTestSupport.KAFKA_SERVICE)
+        .withExposedService(ComposeTestSupport.KAFKA_SERVICE, ComposeTestSupport.KAFKA_PORT, Wait.forHealthcheck());
 
     @Value("${spring.kafka.bootstrap-servers}")
     private String bootstrapServers;
@@ -48,6 +62,11 @@ public class DispatchTrackingHandlerIT {
 
     @Autowired
     private KafkaTemplate<String, Object> kafkaTemplate;
+
+    @DynamicPropertySource
+    static void configureProperties(DynamicPropertyRegistry registry) {
+        ComposeTestSupport.registerProperties(registry, COMPOSE_CONTAINER);
+    }
 
     @BeforeEach
     void setUp() {

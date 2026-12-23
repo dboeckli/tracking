@@ -1,6 +1,10 @@
 spring:
   application:
     name: tracking
+  http:
+    clients:
+      imperative:
+        factory: jdk
 
   kafka:
     # See: https://docs.conduktor.io/desktop/kafka-cluster-connection/setting-up-a-connection-to-kafka/connecting-to-kafka-running-on-windows-wsl-2/#two-ways-to-fix-this
@@ -16,14 +20,6 @@ spring:
       properties:
         spring.json.trusted.packages: "*"
         allow.auto.create.topics: true
-  
-  docker:
-    compose:
-      enabled: false
-      stop:
-        command: down
-      skip:
-        in-tests: true  
 
 management:
   health:
