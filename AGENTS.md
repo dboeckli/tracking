@@ -12,8 +12,8 @@ Siehe README.md für Build-/Kubernetes-/Helm-Anleitung.
 | Zweck | Befehl |
 |---|---|
 | Format/Spotless prüfen | `./mvnw validate` |
-| Build (ohne Docker/Start) | `./mvnw package -Dskip.docker.build=true -Dskip.start.stop.springboot=true` |
-| Voll-Build inkl. Helm (lint/template/package) | `./mvnw clean install -Dskip.start.stop.springboot=true` |
+| Build (ohne Docker) | `./mvnw package -Dskip.docker.build=true` |
+| Voll-Build inkl. Helm (lint/template/package) | `./mvnw clean install` |
 | Tests | `./mvnw test` |
 
 ## Sandbox

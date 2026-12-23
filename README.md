@@ -38,8 +38,16 @@ graph LR
 
 ## Testing
 
-This application is tested with the IntelliJ runner using the `docker` profile, which starts a Docker Kafka
-instance via docker compose.
+### Integrationstests
+
+Die Integrationstests starten die benötigten Services aus `compose.yaml` isoliert über Testcontainers
+`ComposeContainer` (eigene Compose-Projekte, dynamische Ports). Voraussetzung ist Docker mit Compose V2.
+
+```bash
+./mvnw verify
+```
+
+Einzelner Integrationstest: `./mvnw verify -Dit.test=TrackingApplicationIT`.
 
 > Alternative: lokale Kafka-Installation (siehe [Kafka Setup Instructions](docs/Kafka.md)).
 
@@ -47,18 +55,19 @@ instance via docker compose.
 
 In IntelliJ die Run-Config **`TrackingApplication with docker`** starten (aktives Profil `docker`). Über
 `spring-boot-docker-compose` startet `compose.yaml` automatisch Kafka, Wiremock und den Dispatch-Service. Kafka ist
-dann über `127.0.0.1:29092` erreichbar (siehe `src/main/resources/application-docker.yaml`).
+dann über `127.0.0.1:29092` erreichbar (siehe `src/main/resources/application-docker.yaml`). In Tests ist
+`spring.docker.compose.skip.in-tests` aktiviert; dort wird Compose ausschließlich über Testcontainers gestartet.
 
-Topics auflisten:
+Die Service-Container erhalten von Compose generierte Namen (siehe `docker compose ps`). Topics auflisten:
 
 ```bash
-docker exec -it kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --list
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --list
 ```
 
 Kafka-Shell öffnen:
 
 ```bash
-docker exec -it kafka /bin/bash
+docker compose exec kafka /bin/bash
 ```
 
 Terminal 1: Consumer auf `dispatch.tracking` starten
@@ -97,7 +106,7 @@ Be aware that we are using a different namespace here (not default).
 To run maven filtering for destination target/helm
 
 ```bash
-./mvnw clean install -Dskip.start.stop.springboot=true
+./mvnw clean install
 ```
 
 Go to the directory where the tgz file has been created after './mvnw install'
