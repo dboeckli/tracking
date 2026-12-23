@@ -106,7 +106,7 @@ Be aware that we are using a different namespace here (not default).
 To run maven filtering for destination target/helm
 
 ```bash
-./mvnw clean install -Dskip.start.stop.springboot=true
+./mvnw clean install
 ```
 
 Go to the directory where the tgz file has been created after './mvnw install'
